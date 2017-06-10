@@ -1,8 +1,4 @@
-## Temporal Aggregation Functions
- Aggregation performed temporally along the timestamps for each cell location, 
- producing a single grid. 
- These functions are usually used with GROUP BY keyword and combined with other 
- functions, such Avg_S and Render, to produce the result.
+Aggregation performed temporally along the timestamps for each cell location, producing a single grid. These functions are usually used with GROUP BY keyword and combined with other functions, such Avg_S and Render, to produce the result.
 
 ### Avg_T
 * Syntax: `Avg_T(grid)` returns the mean value of each cell location for a specified time resolution.
