@@ -34,3 +34,9 @@ WHERE variable = "PRECCU" AND year BETWEEN 1979 and 2015 AND month = 7
 SELECT Render(Variance_T(grid)) FROM MATMNXINT
 WHERE variable = "PRECCU" AND year BETWEEN 1979 and 2015 AND month = 7
 ```
+### Corr_T
+* Syntax: `Corr_T(grid1,grid2)` returns a correlation coefficient between grid1 and grid2  for cell location. Number of samples equals to then number of timestamps. 
+* Example:
+```sql
+
+```
