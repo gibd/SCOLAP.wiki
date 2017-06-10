@@ -110,18 +110,19 @@ FROM  (SELECT Avg_T(grid) AS grid FROM MST1NXMLD    
 * Syntax: `DivideGrid(grid1,grid2)` returns a new grid with each cell value equals to the division of grid1 and grid2.
 * Example: functions used `DivideGrid, MinusGrid, Avg_T, Std_T`
 ```sql
-/*Analyse the global land surface temperature anomalies in Jun-Jul-Aug (Northern Hemisphere summer) in 2011 and 2015.*/
-CREATE VIEW SummerAvg AS 
-SELECT year, Avg_T(grid) AS grid FROM  MST1NXMLD 
-WHERE variable = 'TSURF' AND year BETWEEN 1980 AND 2015 
-AND  month BETWEEN 6 AND 8 GROUP  BY year; 
-
-SELECT Render(DivideGrid(
-       MinusGrid(SummerAvg.avgGrid, AvgStd.stdGrid), 
-       AvgStd.avgGrid)) 
-FROM   SummerAvg,
-       (SELECT Avg_T (SummerAvg.grid) AS avgGrid, 
-        Std_T(SummerAvg.grid) AS stdGrid 
-        FROM SummerAvg) AS AvgStd
-WHERE  SummerAvg.year BETWEEN 2011 AND 2015
+/*Analyse the global land surface temperature anomalies in Jun-Jul-Aug 
+(Northern Hemisphere summer) for each year between 1978 and 2016. This analysis illustrates 
+how to build a query to obtain the local z-score (anomaly) maps based on the MERRA Land data.*/
+ /*First create two views*/ 
+CREATE VIEW SummerAvg AS
+ 	SELECT year, Avg_T(grid) AS grid FROM MST1NXMLD
+ 	WHERE variable = 'TSURF'
+ 	AND year BETWEEN 1980 AND 2015 AND month BETWEEN 6 AND 8 GROUP BY year;
+ CREATE VIEW AvgStd AS
+ 	SELECT Avg_T(grid) as avgGrid, Std_T(grid) AS stdGrid from SummerAvg;
+  /*Then generate the z-score map for each year*/
+ SELECT SummerAvg.year AS year_t,
+ Render(DivideGrid(MinusGrid(SummerAvg.grid,AvgStd.avgGrid),AvgStd.stdGrid)) AS zScoreMap
+ FROM SummerAvg,AvgStd
+ WHERE year BETWEEN 1980 AND 2015
 ```
