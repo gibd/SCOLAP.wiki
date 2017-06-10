@@ -1,5 +1,4 @@
-## Spatial Aggregation Functions
- Aggregation performed spatially across the study area, producing a single value.
+Aggregation performed spatially across the study area, producing a single value.
 
 ### Avg_S
 * Syntax: `Avg_S(grid)` returns the mean of all cell values for each passed grid.
