@@ -44,7 +44,7 @@ CREATE VIEW SummerAvg AS
  FROM SummerAvg,AvgStd
  WHERE year BETWEEN 1980 AND 2015
 ```
-## Arithmetic Operations between a grid and a primitive value
+## Arithmetic Operations for a grid and a primitive value
 
 ### AddCons
 * Syntax: `AddCons(grid,floatValue)` returns a new grid with each cell value added to a constant value.
@@ -55,7 +55,7 @@ CREATE VIEW SummerAvg AS
 ### PowerCons
 * Syntax: `PowerCons(grid,floatValue)` returns a new grid with each cell value raised to the power of a vlaue.
 
-## Logical Operations between two grids
+## Logical Operations for two grids
 Returns a new grid with each cell value equals to the boolean result(1 for true, 0 for false) of the logical comparison.
 ### GreaterThan
 * Syntax: `GreaterThan(grid1,grid2)`
