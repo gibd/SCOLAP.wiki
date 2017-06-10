@@ -111,7 +111,7 @@ FROM  (SELECT Avg_T(grid) AS grid FROM MST1NXMLD    
 * Example: functions used `DivideGrid, MinusGrid, Avg_T, Std_T`
 ```sql
 /*Analyse the global land surface temperature anomalies in Jun-Jul-Aug 
-(Northern Hemisphere summer) for each year between 1978 and 2016. This analysis illustrates 
+(Northern Hemisphere summer) for each year between 1980 and 2015. This analysis illustrates 
 how to build a query to obtain the local z-score (anomaly) maps based on the MERRA Land data.*/
  /*First create two views*/ 
 CREATE VIEW SummerAvg AS
@@ -126,3 +126,11 @@ CREATE VIEW SummerAvg AS
  FROM SummerAvg,AvgStd
  WHERE year BETWEEN 1980 AND 2015
 ```
+### AddCons
+* Syntax: `AddCons(grid,floatValue)` returns a new grid with each cell value added to a constant value.
+### DivideCons
+* Syntax: `DivideCons(grid,floatValue)` returns a new grid with each cell value devided by a constant value.
+### MultiplyCons
+* Syntax: `MultiplyCons(grid,floatValue)` returns a new grid with each cell value times a constant value.
+### PowerCons
+* Syntax: `PowerCons(grid,floatValue)` returns a new grid with each cell value raised to the power of a vlaue.
