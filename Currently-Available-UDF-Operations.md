@@ -88,16 +88,16 @@ WHERE variable = "PRECCU" AND year BETWEEN 1979 and 2015 AND month = 7
 
 ### MinusGrid
 * Syntax: `MinusGrid(grid1,grid2)` returns a new grid with each cell value equals to the difference of grid1 and grid2.
-* Example:
+* Example: functions used `MinusGrid, Avg_T`
 ```sql
 /*Temperature change of global land surface temperature in Mar-Apr-May (Northern Hemisphere Spring)
   between the two time periods of 1981-1985 and 2011–2015*/
 SELECT Render(MinusGrid(TY.grid, TX.grid)) 
-FROM  (SELECT AVG_T(grid) AS grid FROM MST1NXMLD    
+FROM  (SELECT Avg_T(grid) AS grid FROM MST1NXMLD    
        WHERE  year   BETWEEN 1981 AND 1985
        AND    month  BETWEEN 3 AND 5
        AND    variable = "TSURF")   AS TX, 
-      (SELECT AVG_T(grid) AS grid FROM MST1NXMLD
+      (SELECT Avg_T(grid) AS grid FROM MST1NXMLD
        WHERE  year   BETWEEN 2011 AND 2015
        AND    month  BETWEEN 3 AND 5
        AND    variable = "TSURF")   AS TY 
@@ -108,7 +108,7 @@ FROM  (SELECT AVG_T(grid) AS grid FROM MST1NXMLD    
 * Syntax: `MultiplyGrid(grid1,grid2)` returns a new grid with each cell value equals to the product of grid1 and grid2.
 ### DivideGrid
 * Syntax: `DivideGrid(grid1,grid2)` returns a new grid with each cell value equals to the division of grid1 and grid2.
-* Example:
+* Example: functions used `DivideGrid, MinusGrid, Avg_T, Std_T`
 ```sql
 /*Analyse the global land surface temperature anomalies in Jun-Jul-Aug (Northern Hemisphere summer) in 2011 and 2015.*/
 CREATE VIEW SummerAvg AS 
