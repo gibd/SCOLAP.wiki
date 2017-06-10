@@ -39,7 +39,7 @@ SELECT Count_S(grid) FROM MST1NXMLD
 WHERE variable = "TSURF" AND time = 2010100104
 ```
 ### Corr_S
-* Syntax: `Corr_S(grid1,grid2)` returns a correlation coefficient value(Pearson's r) between the cell values of grid1 and the cell values of grid2.
+* Syntax: `Corr_S(grid1,grid2)` returns a correlation coefficient value(Pearson's r) between the cell values of grid1 and grid2.
 * Example:
 ```sql
 
