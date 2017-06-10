@@ -82,6 +82,7 @@ Returns a new grid with each cell value equals to the boolean result(1 for true,
 * Syntax: `EqualToCons(grid,floatValue)`
 * Example: functions used `GreaterThanCons, Max_S, Sum_T, Sum, IF`
 ```sql
+/*Analyze the number the extreme hot days in Colubmia, SC area from 1980 to 2015.*/
 CREATE VIEW dailymean AS
 SELECT year,month,day,Avg_T(grid) AS grid  
 FROM MST1NXMLD  
